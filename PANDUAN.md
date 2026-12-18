@@ -28,3 +28,16 @@ Menu habis hari ini: tambahkan `habis:true` pada baris menunya di `js/menu-data.
 - Teks "Tentang kami" dan tanya jawab adalah draf; sesuaikan dengan cerita dan aturan Anda.
 - Fitur lama yang tidak ada lagi di versi ini: akun pembeli, pembayaran QRIS otomatis, hitung ongkir
   lewat peta, dan panel admin. Semua itu sekarang dikonfirmasi lewat chat WhatsApp.
+
+## Struktur halaman (v5)
+- `index.html` Beranda, `menu.html` Menu + keranjang, `tentang.html` Tentang, `acara.html` Pesan acara, `lokasi.html` Lokasi + FAQ.
+- Harga/menu tetap diubah di `js/menu-data.js`; jam, alamat, nomor WA di `js/info.js`. Berlaku untuk semua halaman.
+- Menu pilihan di Beranda: ubah daftar `FAV = [6, 7, 8, 15]` di `js/app.js` (angka = id menu).
+
+## SEO dan Google Search Console (v6)
+1. Setelah punya domain, jalankan sekali: `python3 ganti-domain.py https://www.domainanda.com`
+   (mengganti DOMAINANDA.com di canonical, sitemap.xml, robots.txt, dan data terstruktur).
+2. Upload semua file ke hosting, lalu buka Search Console, tambah properti, verifikasi.
+3. Menu Sitemaps: kirim `sitemap.xml`. Lalu di URL Inspection, minta pengindeksan untuk beranda dan halaman lain.
+4. Isi dan lengkapi profil bisnis di Google Business Profile (alamat, jam, foto). Ini paling berpengaruh untuk pencarian "terdekat".
+5. Foto hero: ganti `img/hero.webp` (rasio 4:3, sekitar 1100x825). Pakai foto milik sendiri atau berlisensi bebas.

@@ -10,16 +10,18 @@ var KEY = "sego_cart_v1", FKEY = "sego_form_v1";
 /* ---------- info usaha ---------- */
 var sapa = "Halo Mbak Ni'ah, saya ingin bertanya.";
 ["wa-hero", "wa-info", "ft-wa", "wa-fab"].forEach(function (id) { var a = $(id); if (a) a.href = waLink(sapa); });
-$("ft-wa").textContent = "WhatsApp " + I.waTampil;
+var T = function (id, v) { var e = $(id); if (e) e.textContent = v; };
+var H = function (id, v) { var e = $(id); if (e) e.href = v; };
+T("ft-wa", "WhatsApp " + I.waTampil);
 var rute = "https://www.google.com/maps/dir/?api=1&destination=" + I.lat + "," + I.lng;
-["lnk-rute", "ft-rute"].forEach(function (id) { $(id).href = rute; });
-["lnk-sf", "ft-sf"].forEach(function (id) { $(id).href = I.shopeefood; });
-$("info-alamat").textContent = I.alamat; $("info-alamat2").textContent = I.alamat;
-$("info-ongkir").textContent = I.ongkirCatatan;
+["lnk-rute", "ft-rute"].forEach(function (id) { H(id, rute); });
+["lnk-sf", "ft-sf"].forEach(function (id) { H(id, I.shopeefood); });
+T("info-alamat", I.alamat); T("info-alamat2", I.alamat);
+T("info-ongkir", I.ongkirCatatan);
 var jamTxt = "Setiap hari · " + I.jamBuka + "–" + I.jamTutup + " WIB";
-$("info-jam").textContent = jamTxt;
-$("ft-jam").textContent = I.jamBuka + " sampai " + I.jamTutup + " WIB";
-$("peta").src = "https://maps.google.com/maps?q=" + I.lat + "," + I.lng + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
+T("info-jam", jamTxt);
+T("ft-jam", I.jamBuka + " sampai " + I.jamTutup + " WIB");
+if ($("peta")) $("peta").src = "https://maps.google.com/maps?q=" + I.lat + "," + I.lng + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
 $("yr").textContent = new Date().getFullYear();
 
 function wibNow() {
@@ -27,6 +29,7 @@ function wibNow() {
   return p.replace(/^24/, "00");
 }
 function status() {
+  if (!$("open")) return;
   var now = wibNow(), buka = !I.tutupSementara && now >= I.jamBuka && now < I.jamTutup;
   $("open").textContent = I.tutupSementara ? "Tutup sementara" : buka ? "Buka sekarang, sampai " + I.jamTutup + " WIB" : "Tutup. Pesan untuk besok, buka " + I.jamBuka + " WIB";
   $("open").className = "stat " + (buka ? "on" : "off");
@@ -43,6 +46,7 @@ function byId(id) { for (var i = 0; i < M.length; i++) if (String(M[i].id) === S
 function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
 
 function pills() {
+  if (!$("pills")) return;
   $("pills").innerHTML = cats.map(function (c) {
     var n = c === "Semua" ? M.length : M.filter(function (m) { return m.kategori === c; }).length;
     return '<button type="button" role="tab" aria-selected="' + (c === cat) + '" class="pill' + (c === cat ? " on" : "") + '" data-c="' + esc(c) + '">' + esc(c) + " (" + n + ")</button>";
@@ -53,11 +57,12 @@ function item(m) {
   var act = habis ? '<button class="add" disabled>Habis hari ini</button>'
     : q ? '<div class="qty"><button type="button" data-d="-1" data-id="' + m.id + '" aria-label="Kurangi">−</button><b>' + q + '</b><button type="button" data-d="1" data-id="' + m.id + '" aria-label="Tambah">+</button></div>'
     : '<button type="button" class="add" data-d="1" data-id="' + m.id + '">Tambah</button>';
-  return '<article class="item' + (habis ? " sold" : "") + '"><div class="ph"><img src="' + esc(m.gambar) + '" alt="" loading="lazy" width="96" height="96"></div>' +
+  return '<article class="item' + (habis ? " sold" : "") + '"><div class="ph"><img src="' + esc(m.gambar) + '" alt="' + esc(m.nama) + '" loading="lazy" width="800" height="600"></div>' +
     '<div class="it"><h3>' + esc(m.nama) + '</h3>' + (m.deskripsi ? "<p>" + esc(m.deskripsi) + "</p>" : "") + '</div>' +
     '<div class="buy"><span class="pr">' + rp(m.harga) + "</span>" + act + "</div></article>";
 }
 function grid() {
+  if (!$("grid")) return;
   var t = $("q").value.trim().toLowerCase();
   var l = M.filter(function (m) { return (cat === "Semua" || m.kategori === cat) && (m.nama + " " + (m.deskripsi || "")).toLowerCase().indexOf(t) > -1; });
   $("menu-count").textContent = l.length + " menu.";
@@ -71,9 +76,18 @@ function grid() {
   });
   $("grid").innerHTML = h;
 }
-$("pills").onclick = function (e) { var b = e.target.closest("button[data-c]"); if (!b) return; cat = b.dataset.c; pills(); grid(); };
-$("q").oninput = grid;
-$("grid").onclick = function (e) { var b = e.target.closest("button[data-id]"); if (b) change(b.dataset.id, +b.dataset.d); };
+if ($("grid")) {
+  $("pills").onclick = function (e) { var b = e.target.closest("button[data-c]"); if (!b) return; cat = b.dataset.c; pills(); grid(); };
+  $("q").oninput = grid;
+  $("grid").onclick = function (e) { var b = e.target.closest("button[data-id]"); if (b) change(b.dataset.id, +b.dataset.d); };
+}
+/* menu unggulan di beranda */
+if ($("fav")) {
+  var FAV = [6, 7, 8, 15];
+  $("fav").innerHTML = FAV.map(byId).filter(Boolean).map(function (m) {
+    return '<a class="fav-card" href="menu.html"><img src="' + esc(m.gambar) + '" alt="' + esc(m.nama) + '" loading="lazy" width="800" height="600"><div><h3>' + esc(m.nama) + '</h3><span class="pr">' + rp(m.harga) + '</span></div></a>';
+  }).join("");
+}
 
 /* ---------- keranjang ---------- */
 function change(id, d) {
@@ -107,7 +121,7 @@ function renderSheet() {
   $("sb").innerHTML = ids.map(function (id) {
     var m = byId(id), c = cart[id];
     return '<div class="line"><div class="li"><b>' + esc(m.nama) + '</b><small>' + rp(m.harga) + ' × ' + c.qty + ' = ' + rp(m.harga * c.qty) + '</small>' +
-      '<input type="text" class="note" data-note="' + m.id + '" maxlength="120" placeholder="' + (m.kategori === "Paket Nasi" ? "Catatan, mis. pilih 2 gorengan" : "Catatan (opsional)") + '" value="' + esc(c.note || "") + '"></div>' +
+      '<input type="text" class="note" data-note="' + m.id + '" maxlength="120" placeholder="' + "Catatan (opsional)" + '" value="' + esc(c.note || "") + '"></div>' +
       '<div class="qty"><button type="button" data-d="-1" data-id="' + m.id + '" aria-label="Kurangi">−</button><b>' + c.qty + '</b><button type="button" data-d="1" data-id="' + m.id + '" aria-label="Tambah">+</button></div></div>';
   }).join("") +
   '<div class="fo"><h4>Data pemesan</h4>' +
@@ -147,7 +161,7 @@ $("sb").onchange = function (e) {
   if (e.target.id === "f-m") { fd.metode = e.target.value; $("f-al").hidden = fd.metode !== "Diantar"; saveForm(); }
 };
 $("sf").onclick = function (e) {
-  if (e.target.closest("#cl")) { sheet(0); location.hash = "#menu"; return; }
+  if (e.target.closest("#cl")) { sheet(0); if (!$("grid")) location.href = "menu.html"; else $("grid").scrollIntoView({ behavior: "smooth" }); return; }
   if (!e.target.closest("#co")) return;
   var er = $("f-e"), nama = fd.nama.trim(), alamat = fd.alamat.trim();
   if (nama.length < 2) { er.textContent = "Nama belum diisi."; $("f-n").focus(); return; }
@@ -170,7 +184,7 @@ $("sf").onclick = function (e) {
 };
 
 /* ---------- pesan acara ---------- */
-$("fa").onsubmit = function (ev) {
+if ($("fa")) $("fa").onsubmit = function (ev) {
   ev.preventDefault();
   var n = $("an").value.trim(), t = $("at").value, l = $("al").value.trim(), k = $("ak").value.trim(), p = +$("ap").value, j = $("aj").value.trim();
   if (n.length < 2 || !t || l.length < 4 || k.length < 3 || !(p > 0)) { $("ae").textContent = "Lengkapi nama, tanggal acara, jumlah porsi, lokasi, serta menu dan jumlahnya."; return; }
@@ -179,7 +193,7 @@ $("fa").onsubmit = function (ev) {
   var txt = ["Halo Mbak Ni'ah, saya ingin mengajukan pesanan acara:", "", "Nama: " + n, "Tanggal acara: " + tgl] .concat(j ? ["Jenis acara: " + j] : [], ["Jumlah porsi: " + p, "Lokasi: " + k, "Menu dan jumlah: " + l, "", "Mohon info ketersediaan dan harganya. Terima kasih."]).join("\n");
   window.open(waLink(txt), "_blank", "noopener");
 };
-(function () { var d = new Date(Date.now() + 7 * 3600e3 + 2 * 86400e3).toISOString().slice(0, 10); $("at").min = d; })();
+if ($("at")) $("at").min = new Date(Date.now() + 7 * 3600e3 + 2 * 86400e3).toISOString().slice(0, 10);
 
 /* ---------- navigasi ---------- */
 var tg = $("nav-toggle"), nav = $("site-nav");
