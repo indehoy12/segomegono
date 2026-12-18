@@ -273,3 +273,60 @@ details p{margin:10px 0 0;color:var(--abu)}
   .item .qty button{width:40px}
 }
 @media(max-width:340px){.menu-list,.fav-grid{grid-template-columns:1fr}}
+
+/* v7: tampilan lebih hangat dan ramah, tidak kaku */
+:root{--r:16px;--bayang:0 2px 10px rgba(24,40,28,.06),0 10px 28px rgba(24,40,28,.06)}
+body{background:linear-gradient(#fffaf0,#fff8ea)}
+.btn,.add,.cart-btn,.cartbar,.qty,.pill,.search input{border-radius:999px}
+.btn{padding:14px 28px}
+.b-solid,.b-wa,.add,.cart-btn{box-shadow:0 3px 10px rgba(15,122,67,.22)}
+.site-header{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);transition:box-shadow .2s}
+.site-header.scrolled{box-shadow:0 4px 18px rgba(24,40,28,.1)}
+.site-nav a{padding:8px 14px;border:0;border-radius:999px}
+.site-nav a:hover{background:#eef6f0}
+.site-nav a[aria-current="page"]{background:var(--daun);color:#fff}
+.phead{position:relative;padding:48px 0 70px;background:linear-gradient(135deg,var(--daun-2),#0f6a3a);border-radius:0 0 28px 28px;overflow:hidden}
+.phead::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,201,40,.16)}
+.phead .wrap{position:relative;z-index:1}
+.phead h1{font-size:clamp(1.9rem,4.4vw,2.8rem)}
+.info-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:-34px;position:relative;z-index:2}
+.info-chips span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--garis);border-radius:999px;padding:10px 18px;font-weight:500;font-size:.92rem;box-shadow:var(--bayang)}
+.info-chips i{font-style:normal}
+.menu-sec{padding-top:26px}
+.menu-sub{display:none}
+.tools{position:sticky;top:70px;z-index:20;background:rgba(255,250,240,.94);backdrop-filter:blur(8px);padding:12px 0;margin:0 0 6px;border-bottom:1px solid var(--garis);align-items:center}
+.tabs{gap:8px}
+.pill{border:1.5px solid var(--garis);background:#fff;margin:0;padding:9px 18px;color:var(--tinta);font-weight:500}
+.pill.on{background:var(--daun);border-color:var(--daun);color:#fff}
+.pill:hover{border-color:var(--daun)}
+.search input{width:220px;margin:0;padding:10px 18px;border:1.5px solid var(--garis);background:#fff}
+.search input:focus{border-color:var(--daun);box-shadow:0 0 0 3px rgba(15,122,67,.15)}
+.grp-h{font-size:1.6rem;margin:30px 0 2px}
+.item{border:0;border-radius:var(--r);box-shadow:var(--bayang);transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-4px);box-shadow:0 4px 14px rgba(24,40,28,.08),0 18px 36px rgba(24,40,28,.1)}
+.item .ph{overflow:hidden}
+.item .ph img{transition:transform .4s}
+.item:hover .ph img{transform:scale(1.05)}
+.item h3{font-size:1.08rem;color:var(--daun-2)}
+.item .buy{border-top:1px dashed var(--garis);margin:12px 16px 0;padding:12px 0 16px}
+.pr{color:var(--sambal);font-size:1.12rem}
+.add{padding:9px 22px}
+.qty button{width:36px;height:34px}
+.fav-card,.hero-art img,.location-map,form#fa{border-radius:var(--r)}
+.fav-card{border:0;box-shadow:var(--bayang)}
+.hero{border-radius:0 0 28px 28px}
+.cara-list{border:0;gap:16px}
+.cara-list li{background:#fff;border:0;border-radius:var(--r);padding:22px;margin:0;box-shadow:var(--bayang)}
+.cara-list li::before{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--kunyit);color:var(--daun-2);font-size:1.1rem;margin-bottom:10px}
+.strip{border-radius:var(--r)}
+.sheet{border-radius:20px 0 0 20px}
+.cartbar{background:var(--daun);box-shadow:0 10px 28px rgba(15,122,67,.4)}
+@media(max-width:900px){.site-nav{border-radius:0 0 18px 18px}.site-nav a{border-radius:10px}}
+@media(max-width:560px){
+  .phead{padding:30px 0 56px;border-radius:0 0 22px 22px}
+  .info-chips{margin-top:-28px;gap:8px}.info-chips span{padding:8px 13px;font-size:.82rem}
+  .tools{top:70px;padding:10px 0;gap:10px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tabs::-webkit-scrollbar{display:none}
+  .pill{white-space:nowrap;padding:8px 14px}
+  .item .buy{margin:8px 12px 0;padding:10px 0 12px}
+}
