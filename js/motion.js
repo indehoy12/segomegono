@@ -54,12 +54,12 @@ if (root.classList.contains("intro") && curtain) {
   var open = function () {
     if (opened) return; opened = true;
     root.classList.add("intro-open");
-    setTimeout(start, 650);
-    setTimeout(function () { root.classList.remove("intro"); if (curtain.parentNode) curtain.parentNode.removeChild(curtain); }, 1800);
+    setTimeout(start, 450);
+    setTimeout(function () { root.classList.remove("intro"); if (curtain.parentNode) curtain.parentNode.removeChild(curtain); }, 1200);
   };
-  var go = function () { setTimeout(open, Math.max(0, 1200 - (Date.now() - t0))); };
+  var go = function () { setTimeout(open, Math.max(0, 800 - (Date.now() - t0))); };
   if (d.readyState === "complete") go(); else window.addEventListener("load", go);
-  setTimeout(open, 3200);
+  setTimeout(open, 2400);
   try { sessionStorage.setItem("sm_intro", "1"); } catch (e) {}
 } else {
   if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain);
