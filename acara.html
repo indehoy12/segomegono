@@ -22,10 +22,12 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){d.classList.add("js");try{if(!sessionStorage.getItem("sm_intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("intro")}catch(e){}setTimeout(function(){if(!window.SegoMotion)d.classList.remove("js","intro")},5000)})(document.documentElement)</script>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="batik" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-l"></div><div class="cu-r"></div><div class="cu-mark"><img src="img/logo.jpg" alt="" width="160" height="160"><b>Sego Megono</b><span>Mbak Ni'ah</span></div></div>
 
 <header class="site-header" id="site-header"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo.jpg" width="160" height="160" alt="Logo Sego Megono Mbak Ni'ah"><span>Sego Megono <small>Mbak Ni'ah</small></span></a>
@@ -38,32 +40,43 @@
 
 
 <main id="top">
-<section class="phead"><div class="wrap"><h1>Pesanan untuk acara</h1><p>Syukuran, arisan, pengajian, atau acara kantor.</p></div></section>
+<section class="phead"><div class="wrap">
+  <nav class="crumb rv" data-rv="fade" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Pesan acara</span></nav>
+  <h1 class="rv">Pesanan untuk acara</h1><p class="rv">Syukuran, arisan, pengajian, atau acara kantor.</p>
+</div></section>
 <section class="acara" id="acara"><div class="wrap two">
-  <div>
-    <p>Syukuran, arisan, pengajian, atau acara kantor. Tulis kebutuhan dan jumlah porsinya; Mbak Ni'ah akan mengonfirmasi menu dan harga lewat WhatsApp.</p>
-    <p>Sebaiknya dipesan beberapa hari sebelum acara.</p>
+  <div class="rv" data-rv="l">
+    <h2>Tulis kebutuhan, kami konfirmasi lewat WhatsApp.</h2>
+    <p>Isi jumlah porsi dan menu yang diinginkan. Mbak Ni'ah akan mengonfirmasi menu dan harga lewat WhatsApp. Sebaiknya dipesan beberapa hari sebelum acara.</p>
+    <ul class="chips" aria-label="Jenis acara"><li>Syukuran</li><li>Arisan</li><li>Pengajian</li><li>Acara kantor</li></ul>
+    <ol class="steps">
+      <li><span><b>Isi formulir.</b> Nama, tanggal, jumlah porsi, lokasi, serta menu dan jumlahnya.</span></li>
+      <li><span><b>Kirim lewat WhatsApp.</b> Pengajuan tertulis otomatis di chat, tinggal dikirim.</span></li>
+      <li><span><b>Konfirmasi.</b> Mbak Ni'ah membalas dengan ketersediaan menu dan harga.</span></li>
+    </ol>
   </div>
-  <form id="fa" novalidate>
+  <form id="fa" class="rv" data-rv="r" novalidate>
     <div class="event-fields">
-      <label>Nama pemesan<input id="an" autocomplete="name" placeholder="Nama lengkap"></label>
-      <label>Tanggal acara<input id="at" type="date"></label>
+      <label>Nama pemesan <span class="req">*</span><input id="an" autocomplete="name" placeholder="Nama lengkap"></label>
+      <label>Tanggal acara <span class="req">*</span><input id="at" type="date"></label>
       <label>Jenis acara <span class="opt">(opsional)</span><input id="aj" placeholder="Contoh: syukuran"></label>
-      <label>Jumlah porsi<input id="ap" type="number" min="1" max="10000" value="20"></label>
-      <label class="event-wide">Lokasi acara, atau tulis "ambil sendiri"<input id="ak" placeholder="Alamat lengkap lokasi acara"></label>
-      <label class="event-wide">Menu dan jumlah<textarea id="al" rows="2" placeholder="Contoh: nasi megono 40 porsi, bakwan 100 pcs"></textarea></label>
+      <label>Jumlah porsi <span class="req">*</span><input id="ap" type="number" inputmode="numeric" min="1" max="10000" value="20"></label>
+      <label class="event-wide">Lokasi acara, atau tulis "ambil sendiri" <span class="req">*</span><input id="ak" placeholder="Alamat lengkap lokasi acara"></label>
+      <label class="event-wide">Menu dan jumlah <span class="req">*</span><textarea id="al" rows="3" placeholder="Contoh: nasi megono 40 porsi, bakwan 100 pcs"></textarea></label>
     </div>
+    <p class="fine" style="margin:.9rem 0 0"><span class="req">*</span> wajib diisi</p>
     <div class="er" id="ae" role="alert"></div>
     <button class="btn b-wa event-submit" type="submit">Kirim pengajuan lewat WhatsApp</button>
   </form>
 </div></section>
 </main>
 
-<footer class="store-footer"><div class="batik batik-foot" aria-hidden="true"></div><div class="wrap">
+<footer class="store-footer"><div class="batik-foot" aria-hidden="true"></div><div class="wrap">
   <div class="foot-main">
-    <div><a class="foot-brand" href="index.html"><img src="img/logo.jpg" alt="">Sego Megono Mbak Ni'ah</a><p>Megono khas Pekalongan, dimasak hangat di Podosugih.</p></div>
+    <div><a class="foot-brand" href="index.html"><img src="img/logo.jpg" alt="" width="160" height="160">Sego Megono Mbak Ni'ah</a><p>Megono khas Pekalongan, dimasak hangat setiap pagi di Podosugih.</p></div>
+    <div><b>Jelajahi</b><a href="index.html">Beranda</a><a href="menu.html">Menu</a><a href="tentang.html">Tentang</a><a href="sego-megono.html">Apa itu megono</a><a href="acara.html">Pesan acara</a><a href="lokasi.html">Lokasi</a></div>
     <div><b>Hubungi</b><a id="ft-wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a id="ft-sf" target="_blank" rel="noopener" href="#">ShopeeFood</a><a id="ft-rute" target="_blank" rel="noopener" href="#">Petunjuk arah</a></div>
-    <div><b>Jam layanan</b><span>Setiap hari</span><span id="ft-jam"></span></div>
+    <div><b>Jam dan alamat</b><span>Setiap hari</span><span id="ft-jam"></span><span id="ft-alamat"></span></div>
   </div>
   <p class="foot-bottom">© <span id="yr"></span> Sego Megono Mbak Ni'ah · Kota dan Kabupaten Pekalongan</p>
 </div></footer>
@@ -80,6 +93,7 @@
 
 <script src="js/info.js"></script>
 <script src="js/menu-data.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

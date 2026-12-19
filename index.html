@@ -23,11 +23,13 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero.webp">
+<script>(function(d){d.classList.add("js");try{if(!sessionStorage.getItem("sm_intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("intro")}catch(e){}setTimeout(function(){if(!window.SegoMotion)d.classList.remove("js","intro")},5000)})(document.documentElement)</script>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://segomegonombakniah.web.id/#restoran", "name": "Sego Megono Mbak Ni'ah", "url": "https://segomegonombakniah.web.id/", "image": "https://segomegonombakniah.web.id/img/hero.webp", "logo": "https://segomegonombakniah.web.id/img/logo.jpg", "description": "Warung sego megono khas Pekalongan di Podosugih, memasak megono, lauk rumahan, dan gorengan setiap pagi.", "telephone": "+6281563223539", "servesCuisine": ["Jawa", "Megono Pekalongan", "Makanan khas Pekalongan"], "priceRange": "Rp2.000 - Rp15.000", "menu": "https://segomegonombakniah.web.id/menu.html", "hasMap": "https://www.google.com/maps/dir/?api=1&destination=-6.8989487,109.6661077", "sameAs": ["https://spf.shopee.co.id/40gxstgxzn"], "geo": {"@type": "GeoCoordinates", "latitude": -6.8989487, "longitude": 109.6661077}, "address": {"@type": "PostalAddress", "streetAddress": "Jl. Jenderal Sudirman Gg Asoka No 14E, Podosugih", "addressLocality": "Pekalongan Barat, Kota Pekalongan", "addressRegion": "Jawa Tengah", "postalCode": "51111", "addressCountry": "ID"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "04:30", "closes": "11:00"}, "areaServed": ["Kota Pekalongan", "Kabupaten Pekalongan"]}</script>
 </head>
 <body>
-<div class="batik" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-l"></div><div class="cu-r"></div><div class="cu-mark"><img src="img/logo.jpg" alt="" width="160" height="160"><b>Sego Megono</b><span>Mbak Ni'ah</span></div></div>
 
 <header class="site-header" id="site-header"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo.jpg" width="160" height="160" alt="Logo Sego Megono Mbak Ni'ah"><span>Sego Megono <small>Mbak Ni'ah</small></span></a>
@@ -42,24 +44,29 @@
 <main id="top">
 <section class="hero"><div class="wrap">
   <div class="hero-copy">
-    <p class="kicker">Podosugih, Pekalongan</p>
-    <h1>Sego megono Pekalongan, dimasak tiap pagi di dapur rumah.</h1>
-    <p class="lead">Nasi megono khas Pekalongan dengan oseng tempe, bihun, lauk rumahan, dan gorengan. Ambil sendiri atau kami antar ke Kota dan Kabupaten Pekalongan.</p>
-    <div class="cta"><a class="btn b-solid" href="menu.html">Lihat menu &amp; pesan</a><a class="btn-link" id="wa-hero" href="#" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>
-    <p class="stat" id="open">Memeriksa jam buka</p>
+    <p class="kicker rv">Podosugih, Pekalongan</p>
+    <h1 class="rv">Sego megono Pekalongan, dimasak tiap pagi di dapur rumah.</h1>
+    <p class="lead rv">Nasi megono khas Pekalongan dengan oseng tempe, bihun, lauk rumahan, dan gorengan. Ambil sendiri atau kami antar ke Kota dan Kabupaten Pekalongan.</p>
+    <div class="cta rv"><a class="btn b-solid" href="menu.html">Lihat menu &amp; pesan</a><a class="btn-link" id="wa-hero" href="#" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>
+    <p class="stat rv" id="open">Memeriksa jam buka</p>
   </div>
-  <figure class="hero-art">
-    <img src="img/hero.webp" width="1100" height="688" fetchpriority="high" decoding="async" alt="Nasi megono dengan oseng tempe dan gorengan di atas tampah bambu beralas daun pisang">
+  <figure class="hero-art rv" data-rv="zoom">
+    <div class="frame"><img src="img/hero.webp" width="1100" height="688" fetchpriority="high" decoding="async" alt="Nasi megono dengan oseng tempe dan gorengan di atas tampah bambu beralas daun pisang"></div>
     <figcaption>Nasi megono, bihun, dan gorengan di atas tampah beralas daun pisang.</figcaption>
   </figure>
 </div></section>
-<section class="about"><div class="wrap">
-  <h2>Sarapan khas Pekalongan,<br>masih dimasak seperti di rumah.</h2>
-  <div class="about-body">
-    <div>
-      <p>Megono adalah nangka muda yang dicincang halus, dibumbu kelapa parut dan rempah, lalu dikukus. Dimakan hangat bersama nasi, oseng tempe, dan gorengan, begitulah warga Pekalongan memulai hari.</p>
-      <p><a class="more" href="tentang.html">Baca cerita kami</a> &nbsp;&nbsp; <a class="more" href="sego-megono.html">Kenali sego megono</a></p>
-    </div>
+<section class="qi" aria-label="Info singkat"><div class="wrap"><ul class="qi-grid">
+  <li class="qi-card rv"><span class="qi-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Jam layanan</b><span id="qi-jam"></span></div></li>
+  <li class="qi-card rv"><span class="qi-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Area antar</b><span>Kota dan Kabupaten Pekalongan</span></div></li>
+  <li class="qi-card rv"><span class="qi-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Cara pesan</b><span>Lewat WhatsApp, total tertulis otomatis</span></div></li>
+  <li class="qi-card rv"><span class="qi-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span><div><b>Harga</b><span id="qi-harga"></span></div></li>
+</ul></div></section>
+<section class="about"><div class="wrap about-body">
+  <figure class="about-fig rv" data-rv="l"><img src="img/meg.webp" width="800" height="600" alt="Megono di atas daun pisang dan tampah bambu" loading="lazy"><figcaption>Megono yang baru dikukus, masih mengepul.</figcaption></figure>
+  <div class="about-text rv" data-rv="r">
+    <h2>Sarapan khas Pekalongan, masih dimasak seperti di rumah.</h2>
+    <p>Megono adalah nangka muda yang dicincang halus, dibumbu kelapa parut dan rempah, lalu dikukus. Dimakan hangat bersama nasi, oseng tempe, dan gorengan, begitulah warga Pekalongan memulai hari.</p>
+    <p class="about-links"><a class="more" href="tentang.html">Baca cerita kami</a><a class="more" href="sego-megono.html">Kenali sego megono</a></p>
     <dl class="facts">
       <div><dt>Jam layanan</dt><dd id="info-jam"></dd></div>
       <div><dt>Area antar</dt><dd>Kota dan Kabupaten Pekalongan</dd></div>
@@ -67,30 +74,34 @@
   </div>
 </div></section>
 <section class="fav"><div class="wrap">
-  <div class="sec-head"><h2>Menu pilihan</h2><p class="sub">Yang paling sering dipesan pagi hari. Menu lainnya ada di halaman menu.</p></div>
+  <div class="sec-head rv"><h2>Menu pilihan</h2><p class="sub">Yang paling sering dipesan pagi hari. Menu lainnya ada di halaman menu.</p></div>
   <div id="fav" class="fav-grid"></div>
-  <p class="fav-more"><a class="btn b-solid" href="menu.html">Lihat semua menu</a></p>
+  <p class="fav-more rv"><a class="btn b-solid" href="menu.html">Lihat semua menu</a></p>
 </div></section>
 <section class="cara" id="cara"><div class="wrap">
-  <h2>Cara memesan</h2>
+  <div class="sec-head rv"><h2>Cara memesan</h2></div>
   <ol class="cara-list">
-    <li><b>Pilih menu.</b> Tambahkan nasi megono, lauk, atau gorengan ke keranjang.</li>
-    <li><b>Kirim lewat WhatsApp.</b> Isi nama dan cara pengambilan. Daftar pesanan dan total sudah tertulis di chat, tinggal dikirim.</li>
-    <li><b>Konfirmasi.</b> Mbak Ni'ah membalas untuk memastikan menu, ongkir, dan pembayaran. Setelah itu pesanan dimasak dan siap diambil atau diantar.</li>
+    <li class="rv"><b>Pilih menu.</b> Tambahkan nasi megono, lauk, atau gorengan ke keranjang.</li>
+    <li class="rv"><b>Kirim lewat WhatsApp.</b> Isi nama dan cara pengambilan. Daftar pesanan dan total sudah tertulis di chat, tinggal dikirim.</li>
+    <li class="rv"><b>Konfirmasi.</b> Mbak Ni'ah membalas untuk memastikan menu, ongkir, dan pembayaran. Setelah itu pesanan dimasak dan siap diambil atau diantar.</li>
   </ol>
 </div></section>
-<section class="near"><div class="wrap"><h2>Cari sego megono terdekat di Pekalongan?</h2><p>Megono Pekalongan dan masakan rumahan lainnya kami masak di Podosugih, Pekalongan Barat, buka setiap hari dari pagi sampai pukul 11.00 WIB. Kalau jauh, pesanan bisa diantar ke Kota dan Kabupaten Pekalongan.</p><p><a class="more" href="lokasi.html">Lihat lokasi dan jam buka</a></p></div></section>
-<section class="strip"><div class="wrap">
+<section class="near"><div class="wrap">
+  <h2 class="rv" data-rv="l">Cari sego megono terdekat di Pekalongan?</h2>
+  <div class="rv" data-rv="r"><p>Megono Pekalongan dan masakan rumahan lainnya kami masak di Podosugih, Pekalongan Barat, buka setiap hari dari pagi sampai pukul 11.00 WIB. Kalau jauh, pesanan bisa diantar ke Kota dan Kabupaten Pekalongan.</p><p><a class="more" href="lokasi.html">Lihat lokasi dan jam buka</a></p></div>
+</div></section>
+<section class="strip-sec"><div class="wrap"><div class="strip rv" data-rv="zoom">
   <div><h2>Untuk syukuran atau arisan?</h2><p>Pesanan dalam jumlah besar bisa diajukan lewat formulir singkat.</p></div>
   <a class="btn b-solid" href="acara.html">Pesan untuk acara</a>
-</div></section>
+</div></div></section>
 </main>
 
-<footer class="store-footer"><div class="batik batik-foot" aria-hidden="true"></div><div class="wrap">
+<footer class="store-footer"><div class="batik-foot" aria-hidden="true"></div><div class="wrap">
   <div class="foot-main">
-    <div><a class="foot-brand" href="index.html"><img src="img/logo.jpg" alt="">Sego Megono Mbak Ni'ah</a><p>Megono khas Pekalongan, dimasak hangat di Podosugih.</p></div>
+    <div><a class="foot-brand" href="index.html"><img src="img/logo.jpg" alt="" width="160" height="160">Sego Megono Mbak Ni'ah</a><p>Megono khas Pekalongan, dimasak hangat setiap pagi di Podosugih.</p></div>
+    <div><b>Jelajahi</b><a href="index.html">Beranda</a><a href="menu.html">Menu</a><a href="tentang.html">Tentang</a><a href="sego-megono.html">Apa itu megono</a><a href="acara.html">Pesan acara</a><a href="lokasi.html">Lokasi</a></div>
     <div><b>Hubungi</b><a id="ft-wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a id="ft-sf" target="_blank" rel="noopener" href="#">ShopeeFood</a><a id="ft-rute" target="_blank" rel="noopener" href="#">Petunjuk arah</a></div>
-    <div><b>Jam layanan</b><span>Setiap hari</span><span id="ft-jam"></span></div>
+    <div><b>Jam dan alamat</b><span>Setiap hari</span><span id="ft-jam"></span><span id="ft-alamat"></span></div>
   </div>
   <p class="foot-bottom">© <span id="yr"></span> Sego Megono Mbak Ni'ah · Kota dan Kabupaten Pekalongan</p>
 </div></footer>
@@ -107,6 +118,7 @@
 
 <script src="js/info.js"></script>
 <script src="js/menu-data.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

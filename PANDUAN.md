@@ -41,3 +41,10 @@ Menu habis hari ini: tambahkan `habis:true` pada baris menunya di `js/menu-data.
 3. Menu Sitemaps: kirim `sitemap.xml`. Lalu di URL Inspection, minta pengindeksan untuk beranda dan halaman lain.
 4. Isi dan lengkapi profil bisnis di Google Business Profile (alamat, jam, foto). Ini paling berpengaruh untuk pencarian "terdekat".
 5. Foto hero: ganti `img/hero.webp` (rasio 4:3, sekitar 1100x825). Pakai foto milik sendiri atau berlisensi bebas.
+
+
+## Animasi dan tampilan (v8)
+- Animasi pembuka (pintu hijau terbuka) tampil sekali per kunjungan. Pengaturan ada di `js/motion.js`.
+- Elemen muncul saat scroll turun maupun naik: beri class `rv` pada elemen (opsional `data-rv="l"`, `"r"`, `"zoom"`, `"fade"`).
+- Ukuran huruf dan layout mengikuti lebar layar: ubah `font-size` pada `html` di `css/style.css`.
+- Pengguna dengan pengaturan "kurangi gerakan" otomatis tidak melihat animasi.

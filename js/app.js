@@ -5,6 +5,8 @@ var $ = function (id) { return document.getElementById(id); };
 var rp = function (n) { return "Rp" + Number(n).toLocaleString("id-ID"); };
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 var waLink = function (text) { return "https://wa.me/" + I.wa + (text ? "?text=" + encodeURIComponent(text) : ""); };
+var scan = function (r) { if (window.SegoMotion) window.SegoMotion.scan(r); };
+var err = function (el, msg) { el.textContent = msg; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
 var KEY = "sego_cart_v1", FKEY = "sego_form_v1";
 
 /* ---------- info usaha ---------- */
@@ -20,6 +22,10 @@ T("info-alamat", I.alamat); T("info-alamat2", I.alamat);
 T("info-ongkir", I.ongkirCatatan);
 var jamTxt = "Setiap hari · " + I.jamBuka + "–" + I.jamTutup + " WIB";
 T("info-jam", jamTxt);
+T("qi-jam", I.jamBuka.replace(":", ".") + " – " + I.jamTutup.replace(":", ".") + " WIB, setiap hari");
+T("faq-jam", "Kami buka setiap hari pukul " + I.jamBuka.replace(":", ".") + " sampai " + I.jamTutup.replace(":", ".") + " WIB. Bila libur atau tutup sementara, kabarnya tampil di beranda.");
+T("ft-alamat", I.alamat);
+T("qi-harga", "Mulai " + rp(Math.min.apply(null, M.map(function (m) { return m.harga; }))));
 T("ft-jam", I.jamBuka + " sampai " + I.jamTutup + " WIB");
 if ($("peta")) $("peta").src = "https://maps.google.com/maps?q=" + I.lat + "," + I.lng + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
 $("yr").textContent = new Date().getFullYear();
@@ -52,29 +58,42 @@ function pills() {
     return '<button type="button" role="tab" aria-selected="' + (c === cat) + '" class="pill' + (c === cat ? " on" : "") + '" data-c="' + esc(c) + '">' + esc(c) + " (" + n + ")</button>";
   }).join("");
 }
+function act(m) {
+  var q = cart[m.id] ? cart[m.id].qty : 0;
+  if (m.habis) return '<button class="add" disabled>Habis hari ini</button>';
+  if (q) return '<div class="qty"><button type="button" data-d="-1" data-id="' + m.id + '" aria-label="Kurangi">−</button><b>' + q + '</b><button type="button" data-d="1" data-id="' + m.id + '" aria-label="Tambah">+</button></div>';
+  return '<button type="button" class="add" data-d="1" data-id="' + m.id + '">Tambah</button>';
+}
 function item(m) {
-  var q = cart[m.id] ? cart[m.id].qty : 0, habis = !!m.habis;
-  var act = habis ? '<button class="add" disabled>Habis hari ini</button>'
-    : q ? '<div class="qty"><button type="button" data-d="-1" data-id="' + m.id + '" aria-label="Kurangi">−</button><b>' + q + '</b><button type="button" data-d="1" data-id="' + m.id + '" aria-label="Tambah">+</button></div>'
-    : '<button type="button" class="add" data-d="1" data-id="' + m.id + '">Tambah</button>';
-  return '<article class="item' + (habis ? " sold" : "") + '"><div class="ph"><img src="' + esc(m.gambar) + '" alt="' + esc(m.nama) + '" loading="lazy" width="800" height="600"></div>' +
+  return '<article class="item rv' + (m.habis ? " sold" : "") + '" data-id="' + m.id + '"><div class="ph"><img src="' + esc(m.gambar) + '" alt="' + esc(m.nama) + '" loading="lazy" width="800" height="600"></div>' +
     '<div class="it"><h3>' + esc(m.nama) + '</h3>' + (m.deskripsi ? "<p>" + esc(m.deskripsi) + "</p>" : "") + '</div>' +
-    '<div class="buy"><span class="pr">' + rp(m.harga) + "</span>" + act + "</div></article>";
+    '<div class="buy"><span class="pr">' + rp(m.harga) + "</span>" + act(m) + "</div></article>";
+}
+/* ubah hanya kartu yang diklik, supaya halaman tidak berkedip dan posisi scroll tetap */
+function refreshItem(id, d) {
+  if (!$("grid")) return;
+  var a = $("grid").querySelector('.item[data-id="' + id + '"]'), m = byId(id);
+  if (!a || !m) return;
+  var b = a.querySelector(".buy"), had = b.contains(document.activeElement);
+  b.innerHTML = '<span class="pr">' + rp(m.harga) + "</span>" + act(m);
+  var qb = b.querySelector(".qty b");
+  if (qb) qb.classList.add("pop");
+  if (had) { var t = b.querySelector('button[data-d="' + (d > 0 ? 1 : -1) + '"]') || b.querySelector("button"); if (t) t.focus({ preventScroll: true }); }
 }
 function grid() {
   if (!$("grid")) return;
   var t = $("q").value.trim().toLowerCase();
   var l = M.filter(function (m) { return (cat === "Semua" || m.kategori === cat) && (m.nama + " " + (m.deskripsi || "")).toLowerCase().indexOf(t) > -1; });
   $("menu-count").textContent = l.length + " menu.";
-  if (!l.length) { $("grid").innerHTML = '<p class="empty-s">Menu tidak ditemukan.</p>'; return; }
+  if (!l.length) { $("grid").innerHTML = '<p class="empty-s">Menu tidak ditemukan. Coba kata kunci lain atau pilih kategori Semua.</p>'; return; }
   var h = "";
   cats.slice(1).forEach(function (c) {
     var g = l.filter(function (m) { return m.kategori === c; });
     if (!g.length) return;
-    if (cat === "Semua") h += '<h3 class="grp-h">' + esc(c) + "</h3>";
+    if (cat === "Semua") h += '<h3 class="grp-h rv">' + esc(c) + "</h3>";
     h += g.map(item).join("");
   });
-  $("grid").innerHTML = h;
+  $("grid").innerHTML = h; scan($("grid"));
 }
 if ($("grid")) {
   $("pills").onclick = function (e) { var b = e.target.closest("button[data-c]"); if (!b) return; cat = b.dataset.c; pills(); grid(); };
@@ -85,8 +104,9 @@ if ($("grid")) {
 if ($("fav")) {
   var FAV = [6, 7, 8, 15];
   $("fav").innerHTML = FAV.map(byId).filter(Boolean).map(function (m) {
-    return '<a class="fav-card" href="menu.html"><img src="' + esc(m.gambar) + '" alt="' + esc(m.nama) + '" loading="lazy" width="800" height="600"><div><h3>' + esc(m.nama) + '</h3><span class="pr">' + rp(m.harga) + '</span></div></a>';
+    return '<a class="fav-card rv" href="menu.html"><div class="ph"><img src="' + esc(m.gambar) + '" alt="' + esc(m.nama) + '" loading="lazy" width="800" height="600"></div><div class="tx"><h3>' + esc(m.nama) + '</h3><span class="pr">' + rp(m.harga) + '</span></div></a>';
   }).join("");
+  scan($("fav"));
 }
 
 /* ---------- keranjang ---------- */
@@ -94,7 +114,7 @@ function change(id, d) {
   var c = cart[id] || { qty: 0, note: "" };
   c.qty = Math.max(0, Math.min(200, c.qty + d));
   if (c.qty < 1) delete cart[id]; else cart[id] = c;
-  save(); draw(); grid();
+  save(); draw(); refreshItem(id, d);
 }
 function totals() {
   var s = 0, n = 0;
@@ -107,7 +127,8 @@ function saveForm() { try { localStorage.setItem(FKEY, JSON.stringify(fd)); } ca
 
 function draw() {
   var t = totals();
-  $("cn").textContent = t.n > 99 ? "99+" : String(t.n);
+  var cn = $("cn"), nv = t.n > 99 ? "99+" : String(t.n);
+  if (cn.textContent !== nv) { cn.textContent = nv; cn.classList.remove("bump"); void cn.offsetWidth; cn.classList.add("bump"); }
   $("cartbar").hidden = !t.n;
   $("cbn").textContent = t.n + " item"; $("cbt").textContent = rp(t.s);
 }
@@ -135,7 +156,7 @@ function renderSheet() {
     '<button class="btn b-wa full" id="co" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm4.6 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg> Kirim pesanan ke WhatsApp</button>';
 }
 function sheet(on) {
-  if (on) renderSheet();
+  if (on) { renderSheet(); var sbx = $("sb"); sbx.classList.add("fresh"); setTimeout(function () { sbx.classList.remove("fresh"); }, 900); setTimeout(function () { $("cx").focus({ preventScroll: true }); }, 60); }
   $("sh").classList.toggle("on", !!on); $("ov").classList.toggle("on", !!on);
   $("sh").setAttribute("aria-hidden", on ? "false" : "true");
   document.body.classList.toggle("lock", !!on);
@@ -144,7 +165,7 @@ $("oc").onclick = function () { sheet(1); };
 $("cartbar").onclick = function () { sheet(1); };
 $("cx").onclick = function () { sheet(0); };
 $("ov").onclick = function () { sheet(0); };
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") sheet(0); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") { sheet(0); nav.classList.remove("open"); tg.setAttribute("aria-expanded", "false"); document.body.classList.remove("navopen"); } });
 
 $("sb").onclick = function (e) {
   var b = e.target.closest("button[data-id]");
@@ -164,8 +185,8 @@ $("sf").onclick = function (e) {
   if (e.target.closest("#cl")) { sheet(0); if (!$("grid")) location.href = "menu.html"; else $("grid").scrollIntoView({ behavior: "smooth" }); return; }
   if (!e.target.closest("#co")) return;
   var er = $("f-e"), nama = fd.nama.trim(), alamat = fd.alamat.trim();
-  if (nama.length < 2) { er.textContent = "Nama belum diisi."; $("f-n").focus(); return; }
-  if (fd.metode === "Diantar" && alamat.length < 5) { er.textContent = "Isi alamat antar dengan lengkap."; $("f-a").focus(); return; }
+  if (nama.length < 2) { err(er, "Nama belum diisi."); $("f-n").focus(); return; }
+  if (fd.metode === "Diantar" && alamat.length < 5) { err(er, "Isi alamat antar dengan lengkap."); $("f-a").focus(); return; }
   var t = totals(), L = [];
   L.push("Halo Mbak Ni'ah, saya ingin memesan:", "");
   Object.keys(cart).forEach(function (id, i) {
@@ -187,7 +208,7 @@ $("sf").onclick = function (e) {
 if ($("fa")) $("fa").onsubmit = function (ev) {
   ev.preventDefault();
   var n = $("an").value.trim(), t = $("at").value, l = $("al").value.trim(), k = $("ak").value.trim(), p = +$("ap").value, j = $("aj").value.trim();
-  if (n.length < 2 || !t || l.length < 4 || k.length < 3 || !(p > 0)) { $("ae").textContent = "Lengkapi nama, tanggal acara, jumlah porsi, lokasi, serta menu dan jumlahnya."; return; }
+  if (n.length < 2 || !t || l.length < 4 || k.length < 3 || !(p > 0)) { err($("ae"), "Lengkapi nama, tanggal acara, jumlah porsi, lokasi, serta menu dan jumlahnya."); return; }
   $("ae").textContent = "";
   var tgl = new Date(t + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   var txt = ["Halo Mbak Ni'ah, saya ingin mengajukan pesanan acara:", "", "Nama: " + n, "Tanggal acara: " + tgl] .concat(j ? ["Jenis acara: " + j] : [], ["Jumlah porsi: " + p, "Lokasi: " + k, "Menu dan jumlah: " + l, "", "Mohon info ketersediaan dan harganya. Terima kasih."]).join("\n");

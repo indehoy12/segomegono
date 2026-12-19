@@ -22,11 +22,13 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){d.classList.add("js");try{if(!sessionStorage.getItem("sm_intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("intro")}catch(e){}setTimeout(function(){if(!window.SegoMotion)d.classList.remove("js","intro")},5000)})(document.documentElement)</script>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bagaimana cara bayar?", "acceptedAnswer": {"@type": "Answer", "text": "Metode pembayaran disepakati lewat chat WhatsApp setelah pesanan dikonfirmasi."}}, {"@type": "Question", "name": "Sego megono Mbak Ni'ah bisa diantar?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa untuk Kota dan Kabupaten Pekalongan. Bisa juga lewat ShopeeFood atau diambil sendiri di Podosugih."}}, {"@type": "Question", "name": "Bisa dibatalkan atau diubah?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa selama pesanan belum dimasak. Hubungi Mbak Ni'ah lewat WhatsApp secepatnya."}}]}</script>
 </head>
 <body>
-<div class="batik" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-l"></div><div class="cu-r"></div><div class="cu-mark"><img src="img/logo.jpg" alt="" width="160" height="160"><b>Sego Megono</b><span>Mbak Ni'ah</span></div></div>
 
 <header class="site-header" id="site-header"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo.jpg" width="160" height="160" alt="Logo Sego Megono Mbak Ni'ah"><span>Sego Megono <small>Mbak Ni'ah</small></span></a>
@@ -39,26 +41,36 @@
 
 
 <main id="top">
-<section class="phead"><div class="wrap"><h1>Lokasi</h1><p>Podosugih, Pekalongan Barat. Buka setiap hari.</p></div></section>
+<section class="phead"><div class="wrap">
+  <nav class="crumb rv" data-rv="fade" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Lokasi</span></nav>
+  <h1 class="rv">Lokasi</h1><p class="rv">Podosugih, Pekalongan Barat. Buka setiap hari.</p>
+</div></section>
 <section id="info" class="lokasi"><div class="wrap two">
-  <div>
+  <div class="rv" data-rv="l">
     <p id="info-ongkir-wrap">Kami melayani Kota dan Kabupaten Pekalongan. <span id="info-ongkir"></span></p>
-    <p class="sm" id="info-alamat2"></p>
+    <dl class="facts">
+      <div><dt>Alamat</dt><dd id="info-alamat"></dd></div>
+      <div><dt>Jam layanan</dt><dd id="info-jam"></dd></div>
+      <div><dt>Area antar</dt><dd>Kota dan Kabupaten Pekalongan</dd></div>
+    </dl>
     <div class="info-actions"><a class="btn b-solid" id="lnk-rute" target="_blank" rel="noopener" href="#">Petunjuk arah</a><a class="btn b-wa" id="wa-info" target="_blank" rel="noopener" href="#">Hubungi WhatsApp</a></div>
     <h3 class="faq-h">Pertanyaan umum</h3>
+    <details><summary>Buka jam berapa?</summary><p id="faq-jam"></p></details>
     <details><summary>Bagaimana cara bayar?</summary><p>Metode pembayaran disepakati lewat chat WhatsApp setelah pesanan dikonfirmasi.</p></details>
     <details><summary>Bisa diantar?</summary><p>Bisa untuk Kota dan Kabupaten Pekalongan. Anda juga bisa memesan lewat <a id="lnk-sf" target="_blank" rel="noopener" href="#">ShopeeFood</a> atau mengambil sendiri di Podosugih.</p></details>
     <details><summary>Bisa dibatalkan atau diubah?</summary><p>Bisa selama pesanan belum dimasak. Hubungi Mbak Ni'ah lewat WhatsApp secepatnya.</p></details>
+    <details><summary>Menerima pesanan dalam jumlah besar?</summary><p>Bisa. Ajukan lewat halaman <a href="acara.html">pesan acara</a>, sebaiknya beberapa hari sebelum acara.</p></details>
   </div>
-  <div class="location-map"><iframe id="peta" title="Peta lokasi Sego Megono Mbak Ni'ah di Podosugih, Pekalongan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="location-map rv" data-rv="r"><iframe id="peta" title="Peta lokasi Sego Megono Mbak Ni'ah di Podosugih, Pekalongan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>
 </main>
 
-<footer class="store-footer"><div class="batik batik-foot" aria-hidden="true"></div><div class="wrap">
+<footer class="store-footer"><div class="batik-foot" aria-hidden="true"></div><div class="wrap">
   <div class="foot-main">
-    <div><a class="foot-brand" href="index.html"><img src="img/logo.jpg" alt="">Sego Megono Mbak Ni'ah</a><p>Megono khas Pekalongan, dimasak hangat di Podosugih.</p></div>
+    <div><a class="foot-brand" href="index.html"><img src="img/logo.jpg" alt="" width="160" height="160">Sego Megono Mbak Ni'ah</a><p>Megono khas Pekalongan, dimasak hangat setiap pagi di Podosugih.</p></div>
+    <div><b>Jelajahi</b><a href="index.html">Beranda</a><a href="menu.html">Menu</a><a href="tentang.html">Tentang</a><a href="sego-megono.html">Apa itu megono</a><a href="acara.html">Pesan acara</a><a href="lokasi.html">Lokasi</a></div>
     <div><b>Hubungi</b><a id="ft-wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a id="ft-sf" target="_blank" rel="noopener" href="#">ShopeeFood</a><a id="ft-rute" target="_blank" rel="noopener" href="#">Petunjuk arah</a></div>
-    <div><b>Jam layanan</b><span>Setiap hari</span><span id="ft-jam"></span></div>
+    <div><b>Jam dan alamat</b><span>Setiap hari</span><span id="ft-jam"></span><span id="ft-alamat"></span></div>
   </div>
   <p class="foot-bottom">© <span id="yr"></span> Sego Megono Mbak Ni'ah · Kota dan Kabupaten Pekalongan</p>
 </div></footer>
@@ -75,6 +87,7 @@
 
 <script src="js/info.js"></script>
 <script src="js/menu-data.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
